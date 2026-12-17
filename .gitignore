@@ -1,0 +1,14 @@
+# pnpm-lock.yaml is committed: it pins the versions the workspaces use.
+
+# No trailing slash: in a PrairieLearn workspace node_modules is a symlink, which a
+# pattern ending in "/" does not match.
+node_modules
+.pnpm-store/
+
+# compiled output and coverage reports
+dist/
+out/
+coverage/
+
+# editor settings; PrairieLearn workspaces add their own
+.vscode/
