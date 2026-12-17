@@ -31,3 +31,13 @@ test(
 	"two tubs of Vanilla are a duplicate",
 	checkExpect(() => hasDuplicateFlavour(lateFreezer.concat([assertOk(makeTub("Vanilla", 80))])), true),
 );
+
+test(
+	"a freezer with one tub of each flavour has no duplicates",
+	checkExpect(() => hasDuplicateFlavour(lateFreezer), false),
+);
+
+test(
+	"an empty freezer has no duplicates",
+	checkExpect(() => hasDuplicateFlavour([]), false),
+);

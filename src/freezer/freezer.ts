@@ -22,5 +22,14 @@ export function restockList(tubs: Tub[], count: number): string[] {
  * @returns {boolean} true if two different tubs have the same flavour, and false otherwise.
  */
 export function hasDuplicateFlavour(tubs: Tub[]): boolean {
-	return false; // stub
+	for (const first of tubs) {
+		for (const second of tubs) {
+			if (tubs.indexOf(first) !== tubs.indexOf(second)) {
+				if (first.getFlavour() === second.getFlavour()) {
+					return true;
+				}
+			}
+		}
+	}
+	return false;
 }
