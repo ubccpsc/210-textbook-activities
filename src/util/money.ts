@@ -7,5 +7,9 @@
  * @returns {string} a dollar sign, the whole dollars, a point, and two digits of cents.
  */
 export function dollars(cents: number): string {
-	return "TODO"; // stub
+	if (cents % 100 < 10) {
+		return "$" + (cents - (cents % 100)) / 100 + ".0" + (cents % 100);
+	} else {
+		return "$" + (cents - (cents % 100)) / 100 + "." + (cents % 100);
+	}
 }
