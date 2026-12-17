@@ -61,3 +61,13 @@ test(
 	"only the pint in a mixed order goes home",
 	checkExpect(() => takeHome(family), { kind: "lines", first: { kind: "pint", flavour: "Vanilla" }, rest: noOrder }),
 );
+
+test(
+	"an order of cones and cups has nothing to take home",
+	checkExpect(() => takeHome(coneAndCup), noOrder),
+);
+
+test(
+	"an order of pints all goes home",
+	checkExpect(() => takeHome(twoPints), twoPints),
+);

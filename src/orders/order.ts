@@ -56,5 +56,11 @@ export function scoopCount(order: Order): number {
  * @returns {Order} a new order with only the order's pints, in the same order.
  */
 export function takeHome(order: Order): Order {
-	return order; // stub
+	if (order.kind === "empty") {
+		return { kind: "empty" };
+	} else if (order.first.kind === "pint") {
+		return { kind: "lines", first: order.first, rest: takeHome(order.rest) };
+	} else {
+		return takeHome(order.rest);
+	}
 }
