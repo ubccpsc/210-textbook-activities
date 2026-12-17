@@ -69,10 +69,18 @@ export function serveFromTub(scoopsLeft: number, scoopsOrdered: number): Result<
  * Invariant: the tub holds a whole number of scoops from 0 to 80.
  */
 export type Tub = {
-	/** The flavour in the tub. */
-	flavour: string;
-	/** How many scoops are left: a whole number from 0 to 80. */
-	scoops: number;
+	/**
+	 * Gives the flavour in the tub.
+	 *
+	 * @returns {string} the flavour.
+	 */
+	getFlavour(): string;
+	/**
+	 * Gives how many scoops are left in the tub.
+	 *
+	 * @returns {number} the scoops left, a whole number from 0 to 80.
+	 */
+	getScoops(): number;
 };
 
 /**
@@ -87,5 +95,18 @@ export function makeTub(flavour: string, scoops: number): Result<Tub, string> {
 	if (scoops % 1 !== 0 || scoops < 0 || scoops > 80) {
 		return { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" };
 	}
-	return { ok: true, value: { flavour: flavour, scoops: scoops } };
+
+	// The operations below form a closure over flavour and scoops: they can use them
+	// after makeTub returns, and no other code can reach them.
+	return {
+		ok: true,
+		value: {
+			getFlavour(): string {
+				return flavour;
+			},
+			getScoops(): number {
+				return 0; // stub
+			},
+		},
+	};
 }

@@ -1,5 +1,8 @@
-import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { makeTub, serveFromTub, tubLevel, tubsNeeded } from "../../src/freezer/tub";
+import { assertOk, checkExpect, test } from "@ubccpsc/210-toolkit/testing";
+import { makeTub, serveFromTub, type Tub, tubLevel, tubsNeeded } from "../../src/freezer/tub";
+
+/** A tub that is half full. */
+const vanilla: Tub = assertOk(makeTub("Vanilla", 40));
 
 test(
 	"a tub with 80 scoops is full",
@@ -78,10 +81,15 @@ test(
 
 test(
 	"an empty tub can be made",
-	checkExpect(() => makeTub("Vanilla", 0), { ok: true, value: { flavour: "Vanilla", scoops: 0 } }),
+	checkExpect(() => assertOk(makeTub("Vanilla", 0)).getScoops(), 0),
 );
 
 test(
 	"a full tub can be made",
-	checkExpect(() => makeTub("Vanilla", 80), { ok: true, value: { flavour: "Vanilla", scoops: 80 } }),
+	checkExpect(() => assertOk(makeTub("Vanilla", 80)).getScoops(), 80),
+);
+
+test(
+	"a tub made with 40 scoops has 40 left",
+	checkExpect(() => vanilla.getScoops(), 40),
 );
