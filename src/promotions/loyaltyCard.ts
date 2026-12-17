@@ -39,5 +39,26 @@ export type LoyaltyCard = {
  * whole number from 0 to 10.
  */
 export function makeLoyaltyCard(stamps: number): Result<LoyaltyCard, string> {
-	return { ok: false, error: "not written yet" }; // stub: refuses every card
+	if (stamps % 1 !== 0 || stamps < 0 || stamps > stampsForFreeCone) {
+		return { ok: false, error: "a card holds a whole number of stamps from 0 to " + stampsForFreeCone };
+	}
+
+	// The operations below form a closure over stamps.
+	return {
+		ok: true,
+		value: {
+			stamp(): Result<LoyaltyCard, string> {
+				return makeLoyaltyCard(stamps + 1);
+			},
+			redeem(): Result<LoyaltyCard, string> {
+				if (stamps < stampsForFreeCone) {
+					return { ok: false, error: "a free cone needs " + stampsForFreeCone + " stamps" };
+				}
+				return makeLoyaltyCard(0);
+			},
+			getStamps(): number {
+				return stamps;
+			},
+		},
+	};
 }
