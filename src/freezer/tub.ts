@@ -1,3 +1,5 @@
+import { type Result } from "@ubccpsc/210-toolkit";
+
 /** How full a tub is, as tubLevel reports it. */
 export type TubLevel = "empty" | "low" | "ok" | "full";
 
@@ -36,4 +38,9 @@ export function tubsNeeded(scoops: number): number {
 	} else {
 		return (scoops - (scoops % 80)) / 80 + 1;
 	}
+}
+
+// TODO: write the contract for serveFromTub, including when it returns ok: false.
+export function serveFromTub(scoopsLeft: number, scoopsOrdered: number): Result<number, string> {
+	return { ok: true, value: -1 }; // stub
 }
