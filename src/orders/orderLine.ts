@@ -1,4 +1,4 @@
-import { type Cone } from "../prices";
+import { type Cone, conePriceCents, coneSurchargeCents } from "../prices";
 
 /** The price of a take-home pint, in cents. */
 export const pintPriceCents: number = 900;
@@ -42,5 +42,11 @@ export type OrderLine = ConeLine | CupLine | PintLine;
  * @returns {number} the price of the line in cents.
  */
 export function linePriceCents(line: OrderLine): number {
-	return -1; // stub
+	if (line.kind === "cone") {
+		return conePriceCents(line.scoops) + coneSurchargeCents(line.cone);
+	} else if (line.kind === "cup") {
+		return conePriceCents(line.scoops);
+	} else {
+		return pintPriceCents;
+	}
 }
