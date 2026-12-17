@@ -1,5 +1,5 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { tubLevel } from "../../src/freezer/tub";
+import { tubLevel, tubsNeeded } from "../../src/freezer/tub";
 
 test(
 	"a tub with 80 scoops is full",
@@ -19,4 +19,9 @@ test(
 test(
 	"a tub with 40 scoops is ok",
 	checkExpect(() => tubLevel(40), "ok"),
+);
+
+test(
+	"80 scoops need 1 tub",
+	checkExpect(() => tubsNeeded(80), 1),
 );

@@ -18,3 +18,15 @@ export function tubLevel(scoopsLeft: number): string {
 		return "full";
 	}
 }
+
+/**
+ * Computes how many full tubs it takes to serve a number of scoops.
+ *
+ * A tub holds 80 scoops, so 80 scoops need 1 tub and 81 scoops need 2.
+ *
+ * @param {number} scoops how many scoops to serve, a whole number of at least 0.
+ * @returns {number} the fewest full tubs that hold that many scoops.
+ */
+export function tubsNeeded(scoops: number): number {
+	return -1; // stub
+}
