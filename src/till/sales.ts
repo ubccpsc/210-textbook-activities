@@ -25,3 +25,16 @@ export function longestWaitMinutes(sales: Sale[]): number {
 	}
 	return longest;
 }
+
+/** The most minutes between two sales in the same rush. */
+const rushGapMinutes: number = 5;
+
+/**
+ * Finds the longest rush: the most sales in a row, each no more than 5 minutes after the one before.
+ *
+ * @param {Sale[]} sales the day's sales, in the order they happened.
+ * @returns {number} the number of sales in the longest rush, or 0 if there are no sales.
+ */
+export function longestRush(sales: Sale[]): number {
+	return 0; // stub
+}

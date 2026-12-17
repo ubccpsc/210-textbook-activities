@@ -1,5 +1,5 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { longestWaitMinutes, type Sale } from "../../src/till/sales";
+import { longestRush, longestWaitMinutes, type Sale } from "../../src/till/sales";
 
 /** A quiet morning's sales. */
 const morning: Sale[] = [
@@ -36,4 +36,19 @@ test(
 			]),
 		60,
 	),
+);
+
+/** An afternoon with a rush of 4 sales. */
+const afternoon: Sale[] = [
+	{ minute: 0, cents: 450 },
+	{ minute: 3, cents: 650 },
+	{ minute: 8, cents: 450 },
+	{ minute: 10, cents: 900 },
+	{ minute: 30, cents: 450 },
+	{ minute: 32, cents: 800 },
+];
+
+test(
+	"the afternoon's longest rush is 4 sales",
+	checkExpect(() => longestRush(afternoon), 4),
 );
