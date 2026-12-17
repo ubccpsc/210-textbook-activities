@@ -146,3 +146,13 @@ test(
 	"restocking 10 scoops into a tub of 40 leaves 50",
 	checkExpect(() => assertOk(vanilla.restock(10)).getScoops(), 50),
 );
+
+test(
+	"restocking a tub to exactly 80 scoops fills it",
+	checkExpect(() => assertOk(vanilla.restock(40)).getLevel(), "full"),
+);
+
+test(
+	"restocking more scoops than fit is refused",
+	checkExpect(() => vanilla.restock(41), { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" }),
+);

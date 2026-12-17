@@ -144,7 +144,10 @@ export function makeTub(flavour: string, scoops: number): Result<Tub, string> {
 				return makeTub(flavour, scoops - scoopsOrdered);
 			},
 			restock(scoopsAdded: number): Result<Tub, string> {
-				return makeTub(flavour, scoops); // stub: adds nothing
+				if (scoopsAdded < 1) {
+					return { ok: false, error: "add at least 1 scoop" };
+				}
+				return makeTub(flavour, scoops + scoopsAdded);
 			},
 		},
 	};
