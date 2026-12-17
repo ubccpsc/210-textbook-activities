@@ -1,31 +1,25 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { firstPintFlavour, type Order, orderTotalCents, scoopCount, takeHome } from "../../src/orders/order";
+import { type Order, orderTotalCents, takeHome } from "../../src/orders/order";
 
-const noOrder: Order = { kind: "empty" };
+const noOrder: Order = [];
 
-const pintOnly: Order = { kind: "lines", first: { kind: "pint", flavour: "Mint Chip" }, rest: noOrder };
+const pintOnly: Order = [{ kind: "pint", flavour: "Mint Chip" }];
 
-const family: Order = {
-	kind: "lines",
-	first: { kind: "cone", scoops: 2, cone: "waffle" },
-	rest: {
-		kind: "lines",
-		first: { kind: "pint", flavour: "Vanilla" },
-		rest: { kind: "lines", first: { kind: "cup", scoops: 1 }, rest: noOrder },
-	},
-};
+const family: Order = [
+	{ kind: "cone", scoops: 2, cone: "waffle" },
+	{ kind: "pint", flavour: "Vanilla" },
+	{ kind: "cup", scoops: 1 },
+];
 
-const coneAndCup: Order = {
-	kind: "lines",
-	first: { kind: "cone", scoops: 1, cone: "sugar" },
-	rest: { kind: "lines", first: { kind: "cup", scoops: 3 }, rest: noOrder },
-};
+const coneAndCup: Order = [
+	{ kind: "cone", scoops: 1, cone: "sugar" },
+	{ kind: "cup", scoops: 3 },
+];
 
-const twoPints: Order = {
-	kind: "lines",
-	first: { kind: "pint", flavour: "Mint Chip" },
-	rest: { kind: "lines", first: { kind: "pint", flavour: "Vanilla" }, rest: noOrder },
-};
+const twoPints: Order = [
+	{ kind: "pint", flavour: "Mint Chip" },
+	{ kind: "pint", flavour: "Vanilla" },
+];
 
 test(
 	"an empty order costs nothing",
@@ -43,46 +37,16 @@ test(
 );
 
 test(
-	"an empty order has no scoops",
-	checkExpect(() => scoopCount(noOrder), 0),
-);
-
-test(
-	"a pint has no scoops to count",
-	checkExpect(() => scoopCount(pintOnly), 0),
-);
-
-test(
-	"a two-scoop cone and a one-scoop cup make 3 scoops",
-	checkExpect(() => scoopCount(family), 3),
-);
-
-test(
 	"only the pint in a mixed order goes home",
-	checkExpect(() => takeHome(family), { kind: "lines", first: { kind: "pint", flavour: "Vanilla" }, rest: noOrder }),
+	checkExpect(() => takeHome(family), [{ kind: "pint", flavour: "Vanilla" }]),
 );
 
 test(
 	"an order of cones and cups has nothing to take home",
-	checkExpect(() => takeHome(coneAndCup), noOrder),
+	checkExpect(() => takeHome(coneAndCup), []),
 );
 
 test(
 	"an order of pints all goes home",
 	checkExpect(() => takeHome(twoPints), twoPints),
-);
-
-test(
-	"the first pint in a mixed order is Vanilla",
-	checkExpect(() => firstPintFlavour(family), "Vanilla"),
-);
-
-test(
-	"an order that starts with a pint gives its flavour",
-	checkExpect(() => firstPintFlavour(twoPints), "Mint Chip"),
-);
-
-test(
-	"an order with no pints has no pint flavour",
-	checkExpect(() => firstPintFlavour(coneAndCup), null),
 );
