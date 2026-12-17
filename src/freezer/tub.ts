@@ -8,5 +8,13 @@
  * @returns {string} "empty", "low", "ok", or "full".
  */
 export function tubLevel(scoopsLeft: number): string {
-	return "TODO"; // stub
+	if (scoopsLeft === 0) {
+		return "empty";
+	} else if (scoopsLeft < 10) {
+		return "low";
+	} else if (scoopsLeft < 80) {
+		return "ok";
+	} else {
+		return "full";
+	}
 }
