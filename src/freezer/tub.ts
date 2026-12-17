@@ -1,3 +1,6 @@
+/** How full a tub is, as tubLevel reports it. */
+export type TubLevel = "empty" | "low" | "ok" | "full";
+
 /**
  * Describes how full a tub of ice cream is, as a word staff can read at a glance.
  *
@@ -5,9 +8,9 @@
  * "ok" below 80 scoops, and "full" at 80 scoops.
  *
  * @param {number} scoopsLeft how many scoops are left in the tub, from 0 to 80.
- * @returns {string} "empty", "low", "ok", or "full".
+ * @returns {TubLevel} "empty", "low", "ok", or "full".
  */
-export function tubLevel(scoopsLeft: number): string {
+export function tubLevel(scoopsLeft: number): TubLevel {
 	if (scoopsLeft === 0) {
 		return "empty";
 	} else if (scoopsLeft < 10) {

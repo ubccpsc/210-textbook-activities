@@ -20,3 +20,13 @@ test(
 	"a cake cone costs nothing extra",
 	checkExpect(() => coneSurchargeCents("cake"), 0),
 );
+
+test(
+	"a sugar cone adds $0.50",
+	checkExpect(() => coneSurchargeCents("sugar"), 50),
+);
+
+test(
+	"a waffle cone adds $1.25",
+	checkExpect(() => coneSurchargeCents("waffle"), 125),
+);
