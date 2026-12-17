@@ -8,5 +8,9 @@ import { type Tub } from "./tub";
  * @returns {string[]} the flavours of up to count empty or low tubs, fewest scoops first.
  */
 export function restockList(tubs: Tub[], count: number): string[] {
-	return []; // stub
+	return tubs
+		.filter((tub: Tub) => tub.getLevel() === "empty" || tub.getLevel() === "low")
+		.toSorted((a: Tub, b: Tub) => a.getScoops() - b.getScoops())
+		.slice(0, count)
+		.map((tub: Tub) => tub.getFlavour());
 }

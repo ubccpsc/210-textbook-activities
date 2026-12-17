@@ -16,3 +16,13 @@ test(
 	"the 3 most urgent tubs are listed, fewest scoops first",
 	checkExpect(() => restockList(lateFreezer, 3), ["Mint Chip", "Chocolate", "Mango"]),
 );
+
+test(
+	"every empty or low tub is listed when there are fewer than count",
+	checkExpect(() => restockList(lateFreezer, 10), ["Mint Chip", "Chocolate", "Mango", "Strawberry"]),
+);
+
+test(
+	"a freezer with no low tubs needs nothing restocked",
+	checkExpect(() => restockList([assertOk(makeTub("Vanilla", 40))], 3), []),
+);
