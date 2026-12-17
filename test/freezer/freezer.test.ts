@@ -1,5 +1,5 @@
 import { assertOk, checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { restockList } from "../../src/freezer/freezer";
+import { hasDuplicateFlavour, restockList } from "../../src/freezer/freezer";
 import { makeTub, type Tub } from "../../src/freezer/tub";
 
 /** A freezer late on a busy day. */
@@ -25,4 +25,9 @@ test(
 test(
 	"a freezer with no low tubs needs nothing restocked",
 	checkExpect(() => restockList([assertOk(makeTub("Vanilla", 40))], 3), []),
+);
+
+test(
+	"two tubs of Vanilla are a duplicate",
+	checkExpect(() => hasDuplicateFlavour(lateFreezer.concat([assertOk(makeTub("Vanilla", 80))])), true),
 );

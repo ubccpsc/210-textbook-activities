@@ -14,3 +14,13 @@ export function restockList(tubs: Tub[], count: number): string[] {
 		.slice(0, count)
 		.map((tub: Tub) => tub.getFlavour());
 }
+
+/**
+ * Says whether two tubs in the freezer hold the same flavour.
+ *
+ * @param {Tub[]} tubs the tubs in the freezer.
+ * @returns {boolean} true if two different tubs have the same flavour, and false otherwise.
+ */
+export function hasDuplicateFlavour(tubs: Tub[]): boolean {
+	return false; // stub
+}
