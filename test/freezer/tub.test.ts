@@ -25,3 +25,23 @@ test(
 	"80 scoops need 1 tub",
 	checkExpect(() => tubsNeeded(80), 1),
 );
+
+test(
+	"no scoops need no tubs",
+	checkExpect(() => tubsNeeded(0), 0),
+);
+
+test(
+	"1 scoop needs 1 tub",
+	checkExpect(() => tubsNeeded(1), 1),
+);
+
+test(
+	"81 scoops need 2 tubs",
+	checkExpect(() => tubsNeeded(81), 2),
+);
+
+test(
+	"160 scoops need 2 tubs",
+	checkExpect(() => tubsNeeded(160), 2),
+);

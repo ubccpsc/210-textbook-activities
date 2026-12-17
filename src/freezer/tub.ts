@@ -28,5 +28,9 @@ export function tubLevel(scoopsLeft: number): string {
  * @returns {number} the fewest full tubs that hold that many scoops.
  */
 export function tubsNeeded(scoops: number): number {
-	return -1; // stub
+	if (scoops % 80 === 0) {
+		return scoops / 80;
+	} else {
+		return (scoops - (scoops % 80)) / 80 + 1;
+	}
 }
