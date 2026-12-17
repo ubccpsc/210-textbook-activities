@@ -157,3 +157,20 @@ test(
 		return earlier;
 	}, [{ kind: "cup", scoops: 2 }]),
 );
+
+test(
+	"a repeated order is a different array",
+	checkExpect(() => {
+		const earlier: Order = [{ kind: "cup", scoops: 2 }];
+		return repeatOrder(earlier) === earlier;
+	}, false),
+);
+
+test(
+	"a repeated order shares its lines with the earlier order",
+	checkExpect(() => {
+		const earlier: Order = [{ kind: "cup", scoops: 2 }];
+		const again: Order = repeatOrder(earlier);
+		return again[0] === earlier[0];
+	}, true),
+);

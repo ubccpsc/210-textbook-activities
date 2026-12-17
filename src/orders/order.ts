@@ -89,5 +89,5 @@ export function removeLastLine(order: Order): OrderLine | undefined {
  * @returns {Order} a new order with the same lines, in the same order.
  */
 export function repeatOrder(order: Order): Order {
-	return order;
+	return order.slice();
 }
