@@ -81,6 +81,12 @@ export type Tub = {
 	 * @returns {number} the scoops left, a whole number from 0 to 80.
 	 */
 	getScoops(): number;
+	/**
+	 * Describes how full the tub is, as tubLevel does.
+	 *
+	 * @returns {TubLevel} "empty", "low", "ok", or "full".
+	 */
+	getLevel(): TubLevel;
 };
 
 /**
@@ -105,7 +111,10 @@ export function makeTub(flavour: string, scoops: number): Result<Tub, string> {
 				return flavour;
 			},
 			getScoops(): number {
-				return 0; // stub
+				return scoops;
+			},
+			getLevel(): TubLevel {
+				return tubLevel(scoops);
 			},
 		},
 	};
