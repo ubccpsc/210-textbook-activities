@@ -66,6 +66,8 @@ export function serveFromTub(scoopsLeft: number, scoopsOrdered: number): Result<
 /**
  * A tub of one flavour of ice cream in the freezer.
  *
+ * A tub never changes: serving from it gives a new tub.
+ *
  * Invariant: the tub holds a whole number of scoops from 0 to 80.
  */
 export type Tub = {
@@ -87,6 +89,14 @@ export type Tub = {
 	 * @returns {TubLevel} "empty", "low", "ok", or "full".
 	 */
 	getLevel(): TubLevel;
+	/**
+	 * Serves scoops from the tub.
+	 *
+	 * @param {number} scoopsOrdered how many scoops to serve.
+	 * @returns {Result<Tub, string>} ok: true with a tub holding the scoops left after serving, or
+	 * ok: false when scoopsOrdered is less than 1 or more than the scoops left.
+	 */
+	serve(scoopsOrdered: number): Result<Tub, string>;
 };
 
 /**
@@ -115,6 +125,9 @@ export function makeTub(flavour: string, scoops: number): Result<Tub, string> {
 			},
 			getLevel(): TubLevel {
 				return tubLevel(scoops);
+			},
+			serve(scoopsOrdered: number): Result<Tub, string> {
+				return makeTub(flavour, scoops); // stub: serves nothing
 			},
 		},
 	};

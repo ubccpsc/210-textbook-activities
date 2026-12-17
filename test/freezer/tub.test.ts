@@ -108,3 +108,8 @@ test(
 	"a tub made with 80 scoops is full",
 	checkExpect(() => assertOk(makeTub("Mint Chip", 80)).getLevel(), "full"),
 );
+
+test(
+	"serving 2 scoops from 40 leaves 38",
+	checkExpect(() => assertOk(vanilla.serve(2)).getScoops(), 38),
+);
