@@ -5,6 +5,7 @@ import {
 	type Order,
 	orderTotalCents,
 	removeLastLine,
+	repeatOrder,
 	scoopCount,
 	takeHome,
 } from "../../src/orders/order";
@@ -145,4 +146,14 @@ test(
 test(
 	"removing from an empty order gives undefined",
 	checkExpect(() => removeLastLine([]), undefined),
+);
+
+test(
+	"adding to a repeated order leaves the earlier order alone",
+	checkExpect(() => {
+		const earlier: Order = [{ kind: "cup", scoops: 2 }];
+		const again: Order = repeatOrder(earlier);
+		addLine(again, { kind: "pint", flavour: "Vanilla" });
+		return earlier;
+	}, [{ kind: "cup", scoops: 2 }]),
 );

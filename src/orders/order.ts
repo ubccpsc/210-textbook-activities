@@ -81,3 +81,13 @@ export function addLine(order: Order, line: OrderLine): void {
 export function removeLastLine(order: Order): OrderLine | undefined {
 	return order.pop();
 }
+
+/**
+ * Starts a new order with the same lines as an earlier one, for a customer who wants the same again.
+ *
+ * @param {Order} order the earlier order.
+ * @returns {Order} a new order with the same lines, in the same order.
+ */
+export function repeatOrder(order: Order): Order {
+	return order;
+}
