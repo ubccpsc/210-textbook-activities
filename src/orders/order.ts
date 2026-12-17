@@ -48,3 +48,13 @@ export function scoopCount(order: Order): number {
 		return order.first.scoops + scoopCount(order.rest);
 	}
 }
+
+/**
+ * Picks out the take-home part of an order: its pints.
+ *
+ * @param {Order} order the order to search.
+ * @returns {Order} a new order with only the order's pints, in the same order.
+ */
+export function takeHome(order: Order): Order {
+	return order; // stub
+}

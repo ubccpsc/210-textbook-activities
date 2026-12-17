@@ -1,5 +1,5 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { type Order, orderTotalCents, scoopCount } from "../../src/orders/order";
+import { type Order, orderTotalCents, scoopCount, takeHome } from "../../src/orders/order";
 
 const noOrder: Order = { kind: "empty" };
 
@@ -13,6 +13,18 @@ const family: Order = {
 		first: { kind: "pint", flavour: "Vanilla" },
 		rest: { kind: "lines", first: { kind: "cup", scoops: 1 }, rest: noOrder },
 	},
+};
+
+const coneAndCup: Order = {
+	kind: "lines",
+	first: { kind: "cone", scoops: 1, cone: "sugar" },
+	rest: { kind: "lines", first: { kind: "cup", scoops: 3 }, rest: noOrder },
+};
+
+const twoPints: Order = {
+	kind: "lines",
+	first: { kind: "pint", flavour: "Mint Chip" },
+	rest: { kind: "lines", first: { kind: "pint", flavour: "Vanilla" }, rest: noOrder },
 };
 
 test(
@@ -43,4 +55,9 @@ test(
 test(
 	"a two-scoop cone and a one-scoop cup make 3 scoops",
 	checkExpect(() => scoopCount(family), 3),
+);
+
+test(
+	"only the pint in a mixed order goes home",
+	checkExpect(() => takeHome(family), { kind: "lines", first: { kind: "pint", flavour: "Vanilla" }, rest: noOrder }),
 );
