@@ -1,5 +1,13 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { firstPintFlavour, type Order, orderTotalCents, scoopCount, takeHome } from "../../src/orders/order";
+import {
+	addLine,
+	firstPintFlavour,
+	type Order,
+	orderTotalCents,
+	removeLastLine,
+	scoopCount,
+	takeHome,
+} from "../../src/orders/order";
 
 const noOrder: Order = [];
 
@@ -94,4 +102,16 @@ test(
 test(
 	"an empty order has no pint flavour",
 	checkExpect(() => firstPintFlavour(noOrder), null),
+);
+
+test(
+	"adding a line puts it at the end of the order",
+	checkExpect(() => {
+		const order: Order = [{ kind: "cup", scoops: 1 }];
+		addLine(order, { kind: "pint", flavour: "Vanilla" });
+		return order;
+	}, [
+		{ kind: "cup", scoops: 1 },
+		{ kind: "pint", flavour: "Vanilla" },
+	]),
 );

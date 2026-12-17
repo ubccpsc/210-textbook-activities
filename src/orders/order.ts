@@ -61,3 +61,23 @@ export function firstPintFlavour(order: Order): string | null {
 	}
 	return null;
 }
+
+/**
+ * Adds a line to the end of an order. Modifies the order in place.
+ *
+ * @param {Order} order the order to add to; changed in place.
+ * @param {OrderLine} line the line to add.
+ */
+export function addLine(order: Order, line: OrderLine): void {
+	// stub: adds nothing
+}
+
+/**
+ * Removes the last line of an order, when a customer changes their mind. Modifies the order in place.
+ *
+ * @param {Order} order the order to remove from; changed in place.
+ * @returns {OrderLine | undefined} the line removed, or undefined if the order was empty.
+ */
+export function removeLastLine(order: Order): OrderLine | undefined {
+	return undefined; // stub
+}
