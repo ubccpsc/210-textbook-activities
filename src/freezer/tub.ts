@@ -84,5 +84,8 @@ export type Tub = {
  * number from 0 to 80.
  */
 export function makeTub(flavour: string, scoops: number): Result<Tub, string> {
-	return { ok: true, value: { flavour: flavour, scoops: scoops } }; // stub: checks nothing
+	if (scoops % 1 !== 0 || scoops < 0 || scoops > 80) {
+		return { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" };
+	}
+	return { ok: true, value: { flavour: flavour, scoops: scoops } };
 }

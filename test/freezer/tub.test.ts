@@ -65,3 +65,23 @@ test(
 	"a tub with 81 scoops is refused",
 	checkExpect(() => makeTub("Vanilla", 81), { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" }),
 );
+
+test(
+	"a tub with 2.5 scoops is refused",
+	checkExpect(() => makeTub("Vanilla", 2.5), { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" }),
+);
+
+test(
+	"a tub with -1 scoops is refused",
+	checkExpect(() => makeTub("Vanilla", -1), { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" }),
+);
+
+test(
+	"an empty tub can be made",
+	checkExpect(() => makeTub("Vanilla", 0), { ok: true, value: { flavour: "Vanilla", scoops: 0 } }),
+);
+
+test(
+	"a full tub can be made",
+	checkExpect(() => makeTub("Vanilla", 80), { ok: true, value: { flavour: "Vanilla", scoops: 80 } }),
+);
