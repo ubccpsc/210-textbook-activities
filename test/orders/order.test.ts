@@ -1,6 +1,7 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
 import {
 	addLine,
+	clearOrder,
 	firstPintFlavour,
 	type Order,
 	orderTotalCents,
@@ -173,4 +174,16 @@ test(
 		const again: Order = repeatOrder(earlier);
 		return again[0] === earlier[0];
 	}, true),
+);
+
+test(
+	"clearing an order removes every line",
+	checkExpect(() => {
+		const order: Order = [
+			{ kind: "cup", scoops: 1 },
+			{ kind: "pint", flavour: "Vanilla" },
+		];
+		clearOrder(order);
+		return order;
+	}, []),
 );

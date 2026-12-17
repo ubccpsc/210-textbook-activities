@@ -91,3 +91,12 @@ export function removeLastLine(order: Order): OrderLine | undefined {
 export function repeatOrder(order: Order): Order {
 	return order.slice();
 }
+
+/**
+ * Removes every line from an order, when a customer cancels it. Modifies the order in place.
+ *
+ * @param {Order} order the order to clear; changed in place.
+ */
+export function clearOrder(order: Order): void {
+	order = [];
+}
