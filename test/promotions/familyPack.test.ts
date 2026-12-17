@@ -1,5 +1,5 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { familyPackCents } from "../../src/promotions/familyPack";
+import { familyPackCents, onlineFamilyPackCents } from "../../src/promotions/familyPack";
 
 test(
 	"one pint costs the full $9.00",
@@ -34,4 +34,9 @@ test(
 test(
 	"eight pints reach the maximum",
 	checkExpect(() => familyPackCents(8), 6000),
+);
+
+test(
+	"five pints ordered online cost $41.00",
+	checkExpect(() => onlineFamilyPackCents(5), { ok: true, value: 4100 }),
 );

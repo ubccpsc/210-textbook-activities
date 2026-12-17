@@ -40,7 +40,23 @@ export function tubsNeeded(scoops: number): number {
 	}
 }
 
-// TODO: write the contract for serveFromTub, including when it returns ok: false.
+/**
+ * Serves scoops from a tub, if it has enough left.
+ *
+ * Running out is an erroneous outcome: a busy tub often has fewer scoops left than an order needs.
+ *
+ * Precondition: scoopsLeft is a whole number from 0 to 80, and scoopsOrdered is a whole number of
+ * at least 1.
+ * Postcondition: if scoopsOrdered <= scoopsLeft, returns ok: true with the scoops left after
+ * serving; otherwise returns ok: false with an error saying how many scoops are left.
+ *
+ * @param {number} scoopsLeft how many scoops are in the tub before serving.
+ * @param {number} scoopsOrdered how many scoops to serve.
+ * @returns {Result<number, string>} the scoops left after serving, or an error if the tub has too few.
+ */
 export function serveFromTub(scoopsLeft: number, scoopsOrdered: number): Result<number, string> {
-	return { ok: true, value: -1 }; // stub
+	if (scoopsOrdered > scoopsLeft) {
+		return { ok: false, error: "only " + scoopsLeft + " scoops left" };
+	}
+	return { ok: true, value: scoopsLeft - scoopsOrdered };
 }

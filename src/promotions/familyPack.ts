@@ -1,3 +1,4 @@
+import { type Result } from "@ubccpsc/210-toolkit";
 import { pintPriceCents } from "../orders/orderLine";
 
 /** The price of each pint after the third, in cents. */
@@ -27,4 +28,9 @@ export function familyPackCents(pints: number): number {
 		return familyPackMaxCents;
 	}
 	return total;
+}
+
+// TODO: write the contract for onlineFamilyPackCents.
+export function onlineFamilyPackCents(pints: number): Result<number, string> {
+	return { ok: true, value: -1 }; // stub
 }

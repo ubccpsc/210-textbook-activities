@@ -50,3 +50,13 @@ test(
 	"serving 2 of 10 scoops leaves 8",
 	checkExpect(() => serveFromTub(10, 2), { ok: true, value: 8 }),
 );
+
+test(
+	"serving every scoop left empties the tub",
+	checkExpect(() => serveFromTub(5, 5), { ok: true, value: 0 }),
+);
+
+test(
+	"serving one more scoop than is left is refused",
+	checkExpect(() => serveFromTub(5, 6), { ok: false, error: "only 5 scoops left" }),
+);
