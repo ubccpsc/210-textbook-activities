@@ -1,5 +1,5 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { conePriceCents } from "../src/prices";
+import { conePriceCents, coneSurchargeCents } from "../src/prices";
 
 test(
 	"a one-scoop cone costs $4.50",
@@ -14,4 +14,9 @@ test(
 test(
 	"a three-scoop cone costs $8.00",
 	checkExpect(() => conePriceCents(3), 800),
+);
+
+test(
+	"a cake cone costs nothing extra",
+	checkExpect(() => coneSurchargeCents("cake"), 0),
 );

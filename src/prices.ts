@@ -15,3 +15,17 @@ export function conePriceCents(scoops: number): number {
 		return 800;
 	}
 }
+
+// TODO: define the type Cone here.
+
+/**
+ * Computes the extra charge for the kind of cone a customer chooses.
+ *
+ * A cake cone costs nothing extra, a sugar cone adds $0.50, and a waffle cone adds $1.25.
+ *
+ * @param {string} cone the kind of cone: "cake", "sugar", or "waffle".
+ * @returns {number} the extra charge in cents.
+ */
+export function coneSurchargeCents(cone: string): number {
+	return -1; // stub
+}
