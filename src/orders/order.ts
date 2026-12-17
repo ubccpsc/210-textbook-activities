@@ -64,3 +64,13 @@ export function takeHome(order: Order): Order {
 		return takeHome(order.rest);
 	}
 }
+
+/**
+ * Finds the flavour of the first pint in an order.
+ *
+ * @param {Order} order the order to search.
+ * @returns {string | null} the flavour of the order's first pint, or null if it has no pints.
+ */
+export function firstPintFlavour(order: Order): string | null {
+	return null; // stub
+}

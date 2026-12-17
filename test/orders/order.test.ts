@@ -1,5 +1,5 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { type Order, orderTotalCents, scoopCount, takeHome } from "../../src/orders/order";
+import { firstPintFlavour, type Order, orderTotalCents, scoopCount, takeHome } from "../../src/orders/order";
 
 const noOrder: Order = { kind: "empty" };
 
@@ -70,4 +70,9 @@ test(
 test(
 	"an order of pints all goes home",
 	checkExpect(() => takeHome(twoPints), twoPints),
+);
+
+test(
+	"the first pint in a mixed order is Vanilla",
+	checkExpect(() => firstPintFlavour(family), "Vanilla"),
 );
