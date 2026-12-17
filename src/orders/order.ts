@@ -98,5 +98,5 @@ export function repeatOrder(order: Order): Order {
  * @param {Order} order the order to clear; changed in place.
  */
 export function clearOrder(order: Order): void {
-	order = [];
+	order.splice(0, order.length);
 }

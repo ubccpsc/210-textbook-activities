@@ -187,3 +187,12 @@ test(
 		return order;
 	}, []),
 );
+
+test(
+	"clearing an empty order leaves it empty",
+	checkExpect(() => {
+		const order: Order = [];
+		clearOrder(order);
+		return order;
+	}, []),
+);
