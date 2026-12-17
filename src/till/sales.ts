@@ -13,5 +13,15 @@ export type Sale = {
  * @returns {number} the most minutes from opening to the first sale, or from one sale to the next.
  */
 export function longestWaitMinutes(sales: Sale[]): number {
-	return 0; // stub
+	let longest: number = 0; // the longest wait so far
+	let previousMinute: number = 0; // when the last sale happened, or opening time
+
+	for (const sale of sales) {
+		const wait: number = sale.minute - previousMinute;
+		if (wait > longest) {
+			longest = wait;
+		}
+		previousMinute = sale.minute;
+	}
+	return longest;
 }
