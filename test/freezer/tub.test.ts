@@ -1,5 +1,5 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { serveFromTub, tubLevel, tubsNeeded } from "../../src/freezer/tub";
+import { makeTub, serveFromTub, tubLevel, tubsNeeded } from "../../src/freezer/tub";
 
 test(
 	"a tub with 80 scoops is full",
@@ -59,4 +59,9 @@ test(
 test(
 	"serving one more scoop than is left is refused",
 	checkExpect(() => serveFromTub(5, 6), { ok: false, error: "only 5 scoops left" }),
+);
+
+test(
+	"a tub with 81 scoops is refused",
+	checkExpect(() => makeTub("Vanilla", 81), { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" }),
 );

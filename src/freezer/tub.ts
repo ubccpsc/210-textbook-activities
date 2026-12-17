@@ -62,3 +62,27 @@ export function serveFromTub(scoopsLeft: number, scoopsOrdered: number): Result<
 	}
 	return { ok: true, value: scoopsLeft - scoopsOrdered };
 }
+
+/**
+ * A tub of one flavour of ice cream in the freezer.
+ *
+ * Invariant: the tub holds a whole number of scoops from 0 to 80.
+ */
+export type Tub = {
+	/** The flavour in the tub. */
+	flavour: string;
+	/** How many scoops are left: a whole number from 0 to 80. */
+	scoops: number;
+};
+
+/**
+ * Creates a tub of ice cream.
+ *
+ * @param {string} flavour the flavour in the tub.
+ * @param {number} scoops how many scoops are in the tub.
+ * @returns {Result<Tub, string>} ok: true with a new tub, or ok: false when scoops is not a whole
+ * number from 0 to 80.
+ */
+export function makeTub(flavour: string, scoops: number): Result<Tub, string> {
+	return { ok: true, value: { flavour: flavour, scoops: scoops } }; // stub: checks nothing
+}
