@@ -14,3 +14,13 @@ test(
 	"the menu lists the flavours with scoops left, alphabetically",
 	checkExpect(() => menuFlavours(freezer), ["Butter Pecan", "Chocolate", "Vanilla"]),
 );
+
+test(
+	"an empty freezer gives an empty menu",
+	checkExpect(() => menuFlavours([]), []),
+);
+
+test(
+	"a freezer of empty tubs gives an empty menu",
+	checkExpect(() => menuFlavours([assertOk(makeTub("Mango", 0)), assertOk(makeTub("Lemon", 0))]), []),
+);
