@@ -1,5 +1,5 @@
 import { checkExpect, test } from "@ubccpsc/210-toolkit/testing";
-import { type Order, orderTotalCents, takeHome } from "../../src/orders/order";
+import { firstPintFlavour, type Order, orderTotalCents, scoopCount, takeHome } from "../../src/orders/order";
 
 const noOrder: Order = [];
 
@@ -54,4 +54,34 @@ test(
 test(
 	"an order of pints all goes home",
 	checkExpect(() => takeHome(twoPints), twoPints),
+);
+
+test(
+	"an empty order has no scoops",
+	checkExpect(() => scoopCount(noOrder), 0),
+);
+
+test(
+	"a pint has no scoops to count",
+	checkExpect(() => scoopCount(pintOnly), 0),
+);
+
+test(
+	"a two-scoop cone and a one-scoop cup make 3 scoops",
+	checkExpect(() => scoopCount(family), 3),
+);
+
+test(
+	"the first pint in a mixed order is Vanilla",
+	checkExpect(() => firstPintFlavour(family), "Vanilla"),
+);
+
+test(
+	"an order that starts with a pint gives its flavour",
+	checkExpect(() => firstPintFlavour(twoPints), "Mint Chip"),
+);
+
+test(
+	"an order with no pints has no pint flavour",
+	checkExpect(() => firstPintFlavour(coneAndCup), null),
 );
