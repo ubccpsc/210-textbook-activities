@@ -7,7 +7,7 @@ import { conePriceCents } from "../prices";
  * @returns {boolean} true from 14 up to, but not including, 16, and false otherwise.
  */
 export function isHappyHour(hour: number): boolean {
-	return false; // stub
+	return hour >= 14 && hour < 16;
 }
 
 /**
@@ -18,5 +18,9 @@ export function isHappyHour(hour: number): boolean {
  * @returns {number} the price of the cone in cents.
  */
 export function conePriceAtHourCents(scoops: number, hour: number): number {
-	return conePriceCents(scoops); // stub: ignores happy hour
+	if (isHappyHour(hour)) {
+		return conePriceCents(scoops) - 100;
+	} else {
+		return conePriceCents(scoops);
+	}
 }
