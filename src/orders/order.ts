@@ -69,7 +69,7 @@ export function firstPintFlavour(order: Order): string | null {
  * @param {OrderLine} line the line to add.
  */
 export function addLine(order: Order, line: OrderLine): void {
-	// stub: adds nothing
+	order.push(line);
 }
 
 /**
@@ -79,5 +79,5 @@ export function addLine(order: Order, line: OrderLine): void {
  * @returns {OrderLine | undefined} the line removed, or undefined if the order was empty.
  */
 export function removeLastLine(order: Order): OrderLine | undefined {
-	return undefined; // stub
+	return order.pop();
 }

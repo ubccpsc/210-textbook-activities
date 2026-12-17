@@ -115,3 +115,34 @@ test(
 		{ kind: "pint", flavour: "Vanilla" },
 	]),
 );
+
+test(
+	"removing the last line gives that line back",
+	checkExpect(
+		() => {
+			const order: Order = [
+				{ kind: "cup", scoops: 1 },
+				{ kind: "pint", flavour: "Vanilla" },
+			];
+			return removeLastLine(order);
+		},
+		{ kind: "pint", flavour: "Vanilla" },
+	),
+);
+
+test(
+	"removing the last line leaves the lines before it",
+	checkExpect(() => {
+		const order: Order = [
+			{ kind: "cup", scoops: 1 },
+			{ kind: "pint", flavour: "Vanilla" },
+		];
+		removeLastLine(order);
+		return order;
+	}, [{ kind: "cup", scoops: 1 }]),
+);
+
+test(
+	"removing from an empty order gives undefined",
+	checkExpect(() => removeLastLine([]), undefined),
+);
