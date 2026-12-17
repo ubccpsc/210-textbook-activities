@@ -113,3 +113,31 @@ test(
 	"serving 2 scoops from 40 leaves 38",
 	checkExpect(() => assertOk(vanilla.serve(2)).getScoops(), 38),
 );
+
+test(
+	"serving every scoop from a tub leaves it empty",
+	checkExpect(() => assertOk(vanilla.serve(40)).getLevel(), "empty"),
+);
+
+test(
+	"a tub refuses to serve one more scoop than it has",
+	checkExpect(() => vanilla.serve(41), { ok: false, error: "only 40 scoops left" }),
+);
+
+/** The tub left after serving 2 scoops from vanilla. */
+const served: Tub = assertOk(vanilla.serve(2));
+
+test(
+	"serving leaves the original tub unchanged",
+	checkExpect(() => vanilla.getScoops(), 40),
+);
+
+test(
+	"the served tub is a different tub with fewer scoops",
+	checkExpect(() => served.getScoops(), 38),
+);
+
+test(
+	"serving 1.5 scoops is refused",
+	checkExpect(() => vanilla.serve(1.5), { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" }),
+);

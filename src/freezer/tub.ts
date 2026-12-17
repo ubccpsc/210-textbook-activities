@@ -127,7 +127,13 @@ export function makeTub(flavour: string, scoops: number): Result<Tub, string> {
 				return tubLevel(scoops);
 			},
 			serve(scoopsOrdered: number): Result<Tub, string> {
-				return makeTub(flavour, scoops); // stub: serves nothing
+				if (scoopsOrdered < 1) {
+					return { ok: false, error: "serve at least 1 scoop" };
+				}
+				if (scoopsOrdered > scoops) {
+					return { ok: false, error: "only " + scoops + " scoops left" };
+				}
+				return makeTub(flavour, scoops - scoopsOrdered);
 			},
 		},
 	};
