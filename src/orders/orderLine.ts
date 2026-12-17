@@ -7,7 +7,7 @@ export const pintPriceCents: number = 900;
 export type ConeLine = {
 	/** Tells a cone line apart from the other kinds of line. */
 	kind: "cone";
-	/** How many scoops the cone holds. */
+	/** How many scoops the cone holds: a whole number from 1 to 3. */
 	scoops: number;
 	/** The kind of cone. */
 	cone: Cone;
@@ -17,7 +17,7 @@ export type ConeLine = {
 export type CupLine = {
 	/** Tells a cup line apart from the other kinds of line. */
 	kind: "cup";
-	/** How many scoops the cup holds. */
+	/** How many scoops the cup holds: a whole number from 1 to 3. */
 	scoops: number;
 };
 
