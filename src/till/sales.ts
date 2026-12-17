@@ -36,5 +36,20 @@ const rushGapMinutes: number = 5;
  * @returns {number} the number of sales in the longest rush, or 0 if there are no sales.
  */
 export function longestRush(sales: Sale[]): number {
-	return 0; // stub
+	let current: number = 0; // sales in the rush that ends at this sale
+	let longest: number = 0; // the longest rush so far
+	let previousMinute: number = 0;
+
+	for (const sale of sales) {
+		if (current > 0 && sale.minute - previousMinute <= rushGapMinutes) {
+			current = current + 1;
+		} else {
+			current = 1; // a new rush starts with this sale
+		}
+		if (current > longest) {
+			longest = current;
+		}
+		previousMinute = sale.minute;
+	}
+	return longest;
 }

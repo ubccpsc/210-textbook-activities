@@ -52,3 +52,42 @@ test(
 	"the afternoon's longest rush is 4 sales",
 	checkExpect(() => longestRush(afternoon), 4),
 );
+
+test(
+	"a day with no sales has no rush",
+	checkExpect(() => longestRush([]), 0),
+);
+
+test(
+	"one sale is a rush of 1",
+	checkExpect(() => longestRush([{ minute: 30, cents: 450 }]), 1),
+);
+
+test(
+	"the morning's sales are never more than 2 in a rush",
+	checkExpect(() => longestRush(morning), 2),
+);
+
+test(
+	"sales exactly 5 minutes apart are in the same rush",
+	checkExpect(
+		() =>
+			longestRush([
+				{ minute: 0, cents: 450 },
+				{ minute: 5, cents: 450 },
+			]),
+		2,
+	),
+);
+
+test(
+	"sales 6 minutes apart are in different rushes",
+	checkExpect(
+		() =>
+			longestRush([
+				{ minute: 0, cents: 450 },
+				{ minute: 6, cents: 450 },
+			]),
+		1,
+	),
+);
