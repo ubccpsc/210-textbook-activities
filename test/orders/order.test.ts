@@ -37,6 +37,11 @@ test(
 );
 
 test(
+	"a sugar cone and a three-scoop cup cost $13.00",
+	checkExpect(() => orderTotalCents(coneAndCup), 1300),
+);
+
+test(
 	"only the pint in a mixed order goes home",
 	checkExpect(() => takeHome(family), [{ kind: "pint", flavour: "Vanilla" }]),
 );

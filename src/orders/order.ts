@@ -10,7 +10,7 @@ export type Order = OrderLine[];
  * @returns {number} the sum of the prices of the order's lines, in cents.
  */
 export function orderTotalCents(order: Order): number {
-	return 0; // stub
+	return order.reduce((total: number, line: OrderLine) => total + linePriceCents(line), 0);
 }
 
 /**
@@ -30,7 +30,7 @@ export function scoopCount(order: Order): number {
  * @returns {Order} a new order with only the order's pints, in the same order.
  */
 export function takeHome(order: Order): Order {
-	return []; // stub
+	return order.filter((line: OrderLine) => line.kind === "pint");
 }
 
 /**
