@@ -1,13 +1,23 @@
+import { linePriceCents, type OrderLine } from "./orderLine";
+
 /** An order with no lines. */
 export type EmptyOrder = {
 	/** Tells an empty order apart from one with lines. */
 	kind: "empty";
 };
 
-// TODO: define NonEmptyOrder: an order line followed by the rest of the order.
+/** An order with at least one line. */
+export type NonEmptyOrder = {
+	/** Tells an order with lines apart from an empty one. */
+	kind: "lines";
+	/** The order's first line. */
+	first: OrderLine;
+	/** The rest of the order, after its first line. */
+	rest: Order;
+};
 
 /** A customer's order: empty, or a line followed by the rest of the order. */
-export type Order = EmptyOrder; // TODO: add NonEmptyOrder
+export type Order = EmptyOrder | NonEmptyOrder;
 
 /**
  * Computes the total price of an order.
@@ -16,7 +26,11 @@ export type Order = EmptyOrder; // TODO: add NonEmptyOrder
  * @returns {number} the sum of the prices of the order's lines, in cents.
  */
 export function orderTotalCents(order: Order): number {
-	return -1; // stub
+	if (order.kind === "empty") {
+		return 0;
+	} else {
+		return linePriceCents(order.first) + orderTotalCents(order.rest);
+	}
 }
 
 /**
@@ -26,5 +40,11 @@ export function orderTotalCents(order: Order): number {
  * @returns {number} the number of scoops.
  */
 export function scoopCount(order: Order): number {
-	return -1; // stub
+	if (order.kind === "empty") {
+		return 0;
+	} else if (order.first.kind === "pint") {
+		return scoopCount(order.rest);
+	} else {
+		return order.first.scoops + scoopCount(order.rest);
+	}
 }
