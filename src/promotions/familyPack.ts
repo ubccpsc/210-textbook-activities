@@ -30,7 +30,22 @@ export function familyPackCents(pints: number): number {
 	return total;
 }
 
-// TODO: write the contract for onlineFamilyPackCents.
+/**
+ * Computes the price of a family pack ordered on the shop's website, where the customer types the
+ * number of pints and may type one that isn't valid.
+ *
+ * Postcondition: returns ok: true with the price of the pack in cents when pints is a whole number
+ * and pints >= 1; otherwise returns ok: false with an explanatory error.
+ *
+ * @param {number} pints how many pints the customer typed.
+ * @returns {Result<number, string>} the price of the pack in cents, or an error explaining why pints could not be used.
+ */
 export function onlineFamilyPackCents(pints: number): Result<number, string> {
-	return { ok: true, value: -1 }; // stub
+	if (pints % 1 !== 0) {
+		return { ok: false, error: "pints must be a whole number" };
+	}
+	if (pints < 1) {
+		return { ok: false, error: "pints must be at least 1" };
+	}
+	return { ok: true, value: familyPackCents(pints) };
 }

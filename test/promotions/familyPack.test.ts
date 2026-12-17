@@ -40,3 +40,18 @@ test(
 	"five pints ordered online cost $41.00",
 	checkExpect(() => onlineFamilyPackCents(5), { ok: true, value: 4100 }),
 );
+
+test(
+	"an online order for no pints is an erroneous outcome",
+	checkExpect(() => onlineFamilyPackCents(0), { ok: false, error: "pints must be at least 1" }),
+);
+
+test(
+	"an online order for a negative number of pints is an erroneous outcome",
+	checkExpect(() => onlineFamilyPackCents(-2), { ok: false, error: "pints must be at least 1" }),
+);
+
+test(
+	"an online order for a fraction of a pint is an erroneous outcome",
+	checkExpect(() => onlineFamilyPackCents(2.5), { ok: false, error: "pints must be a whole number" }),
+);
