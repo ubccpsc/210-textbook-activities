@@ -72,6 +72,11 @@ test(
 );
 
 test(
+	"a one-scoop cone and a three-scoop cup make 4 scoops",
+	checkExpect(() => scoopCount(coneAndCup), 4),
+);
+
+test(
 	"the first pint in a mixed order is Vanilla",
 	checkExpect(() => firstPintFlavour(family), "Vanilla"),
 );
@@ -84,4 +89,9 @@ test(
 test(
 	"an order with no pints has no pint flavour",
 	checkExpect(() => firstPintFlavour(coneAndCup), null),
+);
+
+test(
+	"an empty order has no pint flavour",
+	checkExpect(() => firstPintFlavour(noOrder), null),
 );

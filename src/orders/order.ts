@@ -14,13 +14,27 @@ export function orderTotalCents(order: Order): number {
 }
 
 /**
+ * Adds the scoops in one line of an order to a running count. Pints add no scoops.
+ *
+ * @param {number} total the scoops counted so far.
+ * @param {OrderLine} line the line to count.
+ * @returns {number} total plus the line's scoops.
+ */
+function addScoops(total: number, line: OrderLine): number {
+	if (line.kind === "pint") {
+		return total;
+	}
+	return total + line.scoops;
+}
+
+/**
  * Counts the scoops in an order's cones and cups. Pints are not counted.
  *
  * @param {Order} order the order to count.
  * @returns {number} the number of scoops.
  */
 export function scoopCount(order: Order): number {
-	return 0; // stub
+	return order.reduce(addScoops, 0);
 }
 
 /**
@@ -40,5 +54,10 @@ export function takeHome(order: Order): Order {
  * @returns {string | null} the flavour of the order's first pint, or null if it has no pints.
  */
 export function firstPintFlavour(order: Order): string | null {
-	return null; // stub
+	for (const line of order) {
+		if (line.kind === "pint") {
+			return line.flavour;
+		}
+	}
+	return null;
 }
