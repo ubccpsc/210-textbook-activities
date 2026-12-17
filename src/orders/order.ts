@@ -72,5 +72,11 @@ export function takeHome(order: Order): Order {
  * @returns {string | null} the flavour of the order's first pint, or null if it has no pints.
  */
 export function firstPintFlavour(order: Order): string | null {
-	return null; // stub
+	if (order.kind === "empty") {
+		return null;
+	} else if (order.first.kind === "pint") {
+		return order.first.flavour;
+	} else {
+		return firstPintFlavour(order.rest);
+	}
 }

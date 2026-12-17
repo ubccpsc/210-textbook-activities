@@ -76,3 +76,13 @@ test(
 	"the first pint in a mixed order is Vanilla",
 	checkExpect(() => firstPintFlavour(family), "Vanilla"),
 );
+
+test(
+	"an order that starts with a pint gives its flavour",
+	checkExpect(() => firstPintFlavour(twoPints), "Mint Chip"),
+);
+
+test(
+	"an order with no pints has no pint flavour",
+	checkExpect(() => firstPintFlavour(coneAndCup), null),
+);
