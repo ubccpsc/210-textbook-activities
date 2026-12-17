@@ -15,3 +15,23 @@ test(
 	"twelve pints cost the $60.00 maximum",
 	checkExpect(() => familyPackCents(12), 6000),
 );
+
+test(
+	"three pints are the last at the full price",
+	checkExpect(() => familyPackCents(3), 2700),
+);
+
+test(
+	"the fourth pint is the first at the discount",
+	checkExpect(() => familyPackCents(4), 3400),
+);
+
+test(
+	"seven pints are the most that cost less than the maximum",
+	checkExpect(() => familyPackCents(7), 5500),
+);
+
+test(
+	"eight pints reach the maximum",
+	checkExpect(() => familyPackCents(8), 6000),
+);
