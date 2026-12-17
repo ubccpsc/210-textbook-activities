@@ -141,3 +141,8 @@ test(
 	"serving 1.5 scoops is refused",
 	checkExpect(() => vanilla.serve(1.5), { ok: false, error: "a tub holds a whole number of scoops from 0 to 80" }),
 );
+
+test(
+	"restocking 10 scoops into a tub of 40 leaves 50",
+	checkExpect(() => assertOk(vanilla.restock(10)).getScoops(), 50),
+);

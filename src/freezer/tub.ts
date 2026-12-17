@@ -66,7 +66,7 @@ export function serveFromTub(scoopsLeft: number, scoopsOrdered: number): Result<
 /**
  * A tub of one flavour of ice cream in the freezer.
  *
- * A tub never changes: serving from it gives a new tub.
+ * A tub never changes: serving from it or restocking it gives a new tub.
  *
  * Invariant: the tub holds a whole number of scoops from 0 to 80.
  */
@@ -97,6 +97,14 @@ export type Tub = {
 	 * ok: false when scoopsOrdered is less than 1 or more than the scoops left.
 	 */
 	serve(scoopsOrdered: number): Result<Tub, string>;
+	/**
+	 * Adds scoops from a delivery to the tub.
+	 *
+	 * @param {number} scoopsAdded how many scoops to add.
+	 * @returns {Result<Tub, string>} ok: true with a tub holding the added scoops, or ok: false when
+	 * scoopsAdded is less than 1 or the scoops would not fit.
+	 */
+	restock(scoopsAdded: number): Result<Tub, string>;
 };
 
 /**
@@ -134,6 +142,9 @@ export function makeTub(flavour: string, scoops: number): Result<Tub, string> {
 					return { ok: false, error: "only " + scoops + " scoops left" };
 				}
 				return makeTub(flavour, scoops - scoopsOrdered);
+			},
+			restock(scoopsAdded: number): Result<Tub, string> {
+				return makeTub(flavour, scoops); // stub: adds nothing
 			},
 		},
 	};
