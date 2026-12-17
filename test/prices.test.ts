@@ -10,3 +10,8 @@ test(
 	"a two-scoop cone costs $6.50",
 	checkExpect(() => conePriceCents(2), 650),
 );
+
+test(
+	"a three-scoop cone costs $8.00",
+	checkExpect(() => conePriceCents(3), 800),
+);
